@@ -1,0 +1,21 @@
+CREATE DATABASE task1_db;
+USE task1_db;
+
+
+CREATE TABLE books_data (
+    id VARCHAR(50) PRIMARY KEY,
+    title VARCHAR(255),
+    author VARCHAR(255),
+    genre VARCHAR(100),
+    publisher VARCHAR(255),
+    publication_year INT,
+    price_string VARCHAR(50)
+);
+
+CREATE VIEW book_summary AS
+SELECT 
+    publication_year,
+    COUNT(*) AS book_count,
+    ROUND(AVG(CAST(REPLACE(price_string, '€', '') AS DECIMAL(10,2)) * 1.2), 2) AS average_price_usd
+FROM books_data
+GROUP BY publication_year;
